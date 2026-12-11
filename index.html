@@ -29,7 +29,7 @@
   main{padding:6px 14px}
   .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
   .card{background:var(--card);border-radius:var(--radius);overflow:hidden;position:relative;display:flex;flex-direction:column}
-  .img{aspect-ratio:1/1;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:52px}
+  .img{aspect-ratio:3/4;width:100%;object-fit:contain;background:#fff;display:flex;align-items:center;justify-content:center;font-size:52px}
   .card .body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
   .name{font-size:14px;font-weight:600;line-height:1.25}
   .price{font-size:15px;font-weight:700;color:var(--accent)}
@@ -43,7 +43,7 @@
   .qty span{font-weight:700}
   .empty{text-align:center;color:var(--hint);padding:60px 20px;font-size:15px}
   .row{display:flex;gap:12px;background:var(--card);border-radius:var(--radius);padding:10px;margin-bottom:10px;align-items:center}
-  .row .img{width:72px;height:72px;border-radius:14px;font-size:32px;flex:none}
+  .row .img{width:66px;height:88px;border-radius:12px;font-size:32px;flex:none}
   .row .info{flex:1;display:flex;flex-direction:column;gap:4px}
   .row .qty{width:120px;margin:0}
   .total{background:var(--card);border-radius:var(--radius);padding:14px;margin:6px 0 12px;display:flex;justify-content:space-between;font-weight:700;font-size:16px}
@@ -65,9 +65,9 @@
   .hidden{display:none!important}
   .img{background:#fff;color:#bbb}
   .old{color:var(--hint);font-weight:400;font-size:12px}
-  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;background:#fff}
+  .gal{max-height:62vh;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;background:#fff}
   .gal::-webkit-scrollbar{display:none}
-  .gal img{flex:none;width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center}
+  .gal img{flex:none;width:100%;max-height:62vh;aspect-ratio:3/4;object-fit:contain;background:#fff;scroll-snap-align:center}
   .dots{display:flex;justify-content:center;gap:6px;margin:8px 0 10px}
   .dots i{width:7px;height:7px;border-radius:50%;background:var(--hint);opacity:.35}
   .dots i.on{opacity:1;background:var(--accent)}

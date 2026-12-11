@@ -385,7 +385,7 @@ const PRODUCTS = [
   "uzum": 3404120,
   "cat": "Katta sovg'a qutilari",
   "name": "Shaffof oynali sovg'a qutisi 20×15×7 sm (karamel)",
-  "price": 16000,
+  "price": 17000,
   "desc": "Shaffof oynali, lenta bilan bezatilgan sovg'a qutisi — ichidagi sovg'ani chiroyli ko'rsatib turadi. O'lchami 20×15×7 sm. Aksessuar, ro'mol, hamyon, bijuteriya, kosmetika va boshqa sovg'alar uchun. Tug'ilgan kun va bayramlarga ajoyib tanlov.",
   "imgs": [
    "https://images.uzum.uz/db4p7l220kpc739qth90/t_product_540_high.jpg"
@@ -396,7 +396,7 @@ const PRODUCTS = [
   "uzum": 3404120,
   "cat": "Katta sovg'a qutilari",
   "name": "Shaffof oynali sovg'a qutisi 20×15×7 sm (konfet rang)",
-  "price": 16000,
+  "price": 23000,
   "desc": "Shaffof oynali, lenta bilan bezatilgan sovg'a qutisi — ichidagi sovg'ani chiroyli ko'rsatib turadi. O'lchami 20×15×7 sm. Aksessuar, ro'mol, hamyon, bijuteriya, kosmetika va boshqa sovg'alar uchun. Tug'ilgan kun va bayramlarga ajoyib tanlov.",
   "imgs": [
    "https://images.uzum.uz/db4p7n220kpc739qth9g/t_product_540_high.jpg",
@@ -409,25 +409,27 @@ const PRODUCTS = [
   "cat": "Uzuk va sirg'a uchun",
   "name": "Dumaloq uzuk futlyari (kumush)",
   "price": 23000,
-  "old": 37000,
   "desc": "Nafis dumaloq futlyar — kumush va oltin uzuk, sirg'a, kulon uchun. Qalin karton, dekorativ mato va lenta. Taqinchoqni himoya qiladi; tug'ilgan kun, to'y, nikoh va yubiley uchun ideal.",
   "imgs": [
    "https://images.uzum.uz/daa6b02fa6ro5o4ntu6g/t_product_540_high.jpg",
    "https://images.uzum.uz/daa6h3afa6ro5o4nu160/t_product_540_high.jpg",
    "https://images.uzum.uz/daa6h5pe6phbsqqlvm5g/t_product_540_high.jpg"
-  ]
+  ],
+  "old": 37000
  },
  {
   "id": 31,
   "uzum": 3276417,
   "cat": "Uzuk va sirg'a uchun",
   "name": "Dumaloq uzuk futlyari (ametist)",
-  "price": 23000,
-  "old": 37000,
+  "price": 19000,
   "desc": "Nafis dumaloq futlyar — kumush va oltin uzuk, sirg'a, kulon uchun. Qalin karton, dekorativ mato va lenta. Taqinchoqni himoya qiladi; tug'ilgan kun, to'y, nikoh va yubiley uchun ideal.",
   "imgs": [
-   "https://images.uzum.uz/daa6a82fa6ro5o4ntu00/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/daa6a82fa6ro5o4ntu00/t_product_540_high.jpg",
+   "https://images.uzum.uz/daa6i71e6phbsqqlvmr0/t_product_540_high.jpg",
+   "https://images.uzum.uz/daa6i9ifa6ro5o4nu1vg/t_product_540_high.jpg"
+  ],
+  "old": 37000
  },
  {
   "id": 32,
@@ -435,23 +437,26 @@ const PRODUCTS = [
   "cat": "Uzuk va sirg'a uchun",
   "name": "Dumaloq uzuk futlyari (tilla)",
   "price": 23000,
-  "old": 37000,
   "desc": "Nafis dumaloq futlyar — kumush va oltin uzuk, sirg'a, kulon uchun. Qalin karton, dekorativ mato va lenta. Taqinchoqni himoya qiladi; tug'ilgan kun, to'y, nikoh va yubiley uchun ideal.",
   "imgs": [
-   "https://images.uzum.uz/daa6ajqfa6ro5o4ntu4g/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/daa6ajqfa6ro5o4ntu4g/t_product_540_high.jpg",
+   "https://images.uzum.uz/daa6gtfac9cc164ljbgg/t_product_540_high.jpg",
+   "https://images.uzum.uz/daa6h1he6phbsqqlvm40/t_product_540_high.jpg"
+  ],
+  "old": 37000
  },
  {
   "id": 33,
   "uzum": 3276417,
   "cat": "Uzuk va sirg'a uchun",
   "name": "Dumaloq uzuk futlyari (laym)",
-  "price": 23000,
-  "old": 37000,
+  "price": 19000,
   "desc": "Nafis dumaloq futlyar — kumush va oltin uzuk, sirg'a, kulon uchun. Qalin karton, dekorativ mato va lenta. Taqinchoqni himoya qiladi; tug'ilgan kun, to'y, nikoh va yubiley uchun ideal.",
   "imgs": [
-   "https://images.uzum.uz/daa6atpe6phbsqqlvjc0/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/daa6atpe6phbsqqlvjc0/t_product_540_high.jpg",
+   "https://images.uzum.uz/daa6ibnac9cc164ljcc0/t_product_540_high.jpg"
+  ],
+  "old": 37000
  },
  {
   "id": 34,
@@ -459,29 +464,29 @@ const PRODUCTS = [
   "cat": "Premium",
   "name": "Chiroqli barxat uzuk qutichasi (oq)",
   "price": 89000,
-  "old": 160000,
   "desc": "Kumush va tilla taqinchoqlar uchun maxsus futlyar: ustki qismi ko'jadan, tashqi qismi yumshoq barxat matodan. Ichida maxsus yorituvchi chiroqlar bor. To'plamda sovg'a paketi va bayramona lentalar.",
   "imgs": [
    "https://images.uzum.uz/da3fv2i1146g73i8htu0/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehpa1146phmqi4v1g/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehrrsv8vsdeu67tgg/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehvjsv8vsdeu67thg/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/d94efvrsv8vsdeu67s7g/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94eg2s9g1ku9j5ga6tg/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94eg5q1146phmqi4tsg/t_product_540_high.jpg"
+  ],
+  "old": 160000
  },
  {
   "id": 35,
   "uzum": 3004877,
   "cat": "Premium",
   "name": "Chiroqli barxat uzuk qutichasi (moviy)",
-  "price": 89000,
-  "old": 160000,
+  "price": 85000,
   "desc": "Kumush va tilla taqinchoqlar uchun maxsus futlyar: ustki qismi ko'jadan, tashqi qismi yumshoq barxat matodan. Ichida maxsus yorituvchi chiroqlar bor. To'plamda sovg'a paketi va bayramona lentalar.",
   "imgs": [
    "https://images.uzum.uz/da3fuvc9g1kicsgf3ju0/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehpa1146phmqi4v1g/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehrrsv8vsdeu67tgg/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehvjsv8vsdeu67thg/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/d94efla1146phmqi4tfg/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94efoi1146phmqi4tgg/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94efsa1146phmqi4tlg/t_product_540_high.jpg"
+  ],
+  "old": 160000
  },
  {
   "id": 36,
@@ -489,29 +494,29 @@ const PRODUCTS = [
   "cat": "Premium",
   "name": "Chiroqli barxat uzuk qutichasi (qizil)",
   "price": 89000,
-  "old": 160000,
   "desc": "Kumush va tilla taqinchoqlar uchun maxsus futlyar: ustki qismi ko'jadan, tashqi qismi yumshoq barxat matodan. Ichida maxsus yorituvchi chiroqlar bor. To'plamda sovg'a paketi va bayramona lentalar.",
   "imgs": [
    "https://images.uzum.uz/da3fv6e1464l8lvnl49g/t_product_540_high.jpg",
    "https://images.uzum.uz/d94ehpa1146phmqi4v1g/t_product_540_high.jpg",
    "https://images.uzum.uz/d94ehrrsv8vsdeu67tgg/t_product_540_high.jpg",
    "https://images.uzum.uz/d94ehvjsv8vsdeu67thg/t_product_540_high.jpg"
-  ]
+  ],
+  "old": 160000
  },
  {
   "id": 37,
   "uzum": 3004877,
   "cat": "Premium",
   "name": "Chiroqli barxat uzuk qutichasi (yashil)",
-  "price": 89000,
-  "old": 160000,
+  "price": 77000,
   "desc": "Kumush va tilla taqinchoqlar uchun maxsus futlyar: ustki qismi ko'jadan, tashqi qismi yumshoq barxat matodan. Ichida maxsus yorituvchi chiroqlar bor. To'plamda sovg'a paketi va bayramona lentalar.",
   "imgs": [
    "https://images.uzum.uz/da3fv0c9g1kicsgf3jug/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehpa1146phmqi4v1g/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehrrsv8vsdeu67tgg/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehvjsv8vsdeu67thg/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/d94eh9a1146phmqi4umg/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94ehci1146phmqi4upg/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94ehk3sv8vsdeu67tcg/t_product_540_high.jpg"
+  ],
+  "old": 160000
  },
  {
   "id": 38,
@@ -519,85 +524,85 @@ const PRODUCTS = [
   "cat": "Premium",
   "name": "Chiroqli barxat uzuk qutichasi (pushti)",
   "price": 89000,
-  "old": 160000,
   "desc": "Kumush va tilla taqinchoqlar uchun maxsus futlyar: ustki qismi ko'jadan, tashqi qismi yumshoq barxat matodan. Ichida maxsus yorituvchi chiroqlar bor. To'plamda sovg'a paketi va bayramona lentalar.",
   "imgs": [
    "https://images.uzum.uz/da3fv8k9g1kicsgf3k60/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehpa1146phmqi4v1g/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehrrsv8vsdeu67tgg/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehvjsv8vsdeu67thg/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/d94egq49g1ku9j5ga7a0/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94eh0bsv8vsdeu67t10/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94eh5a1146phmqi4uj0/t_product_540_high.jpg"
+  ],
+  "old": 160000
  },
  {
   "id": 39,
   "uzum": 3004877,
   "cat": "Premium",
   "name": "Chiroqli barxat uzuk qutichasi (siren)",
-  "price": 89000,
-  "old": 160000,
+  "price": 79000,
   "desc": "Kumush va tilla taqinchoqlar uchun maxsus futlyar: ustki qismi ko'jadan, tashqi qismi yumshoq barxat matodan. Ichida maxsus yorituvchi chiroqlar bor. To'plamda sovg'a paketi va bayramona lentalar.",
   "imgs": [
    "https://images.uzum.uz/da3fv4c9g1kicsgf3k30/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehpa1146phmqi4v1g/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehrrsv8vsdeu67tgg/t_product_540_high.jpg",
-   "https://images.uzum.uz/d94ehvjsv8vsdeu67thg/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/d94eg9q1146phmqi4tug/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94eggbsv8vsdeu67skg/t_product_540_high.jpg",
+   "https://images.uzum.uz/d94egmq1146phmqi4u90/t_product_540_high.jpg"
+  ],
+  "old": 160000
  },
  {
   "id": 40,
   "uzum": 3026231,
   "cat": "Premium",
   "name": "LED yoritgichli premium uzuk futlyari (oq)",
-  "price": 67000,
+  "price": 116000,
   "desc": "Ichki LED yoritgichli premium futlyar — quti ochilganda chiroq avtomatik yonadi va uzuk toshlarining jilvasini ko'rsatadi. Mustahkam plastik korpus, ichi yumshoq baxmal. Nikoh, fotiha, kumush va tilla uzuklar uchun.",
   "imgs": [
    "https://images.uzum.uz/dakonftkiblcbcb71jj0/t_product_540_high.jpg",
-   "https://images.uzum.uz/da2vf2s9g1kicsger210/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u021146phmqjblh0/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u43sv8vsdeu7em6g/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/da2vf061464l8lvncjn0/t_product_540_high.jpg",
+   "https://images.uzum.uz/d975t9k9g1ku9j5hgvbg/t_product_540_high.jpg",
+   "https://images.uzum.uz/d975tc3sv8vsdeu7elkg/t_product_540_high.jpg"
+  ],
+  "old": 130000
  },
  {
   "id": 41,
   "uzum": 3026231,
   "cat": "Premium",
   "name": "LED yoritgichli premium uzuk futlyari (feruza)",
-  "price": 67000,
+  "price": 58000,
   "desc": "Ichki LED yoritgichli premium futlyar — quti ochilganda chiroq avtomatik yonadi va uzuk toshlarining jilvasini ko'rsatadi. Mustahkam plastik korpus, ichi yumshoq baxmal. Nikoh, fotiha, kumush va tilla uzuklar uchun.",
   "imgs": [
    "https://images.uzum.uz/dasfr834kamtgrh3qs4g/t_product_540_high.jpg",
-   "https://images.uzum.uz/da2vf2s9g1kicsger210/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u021146phmqjblh0/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u43sv8vsdeu7em6g/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/dasfqb34kamtgrh3qrn0/t_product_540_high.jpg"
+  ],
+  "old": 130000
  },
  {
   "id": 42,
   "uzum": 3026231,
   "cat": "Premium",
   "name": "LED yoritgichli premium uzuk futlyari (siyohrang)",
-  "price": 67000,
+  "price": 63000,
   "desc": "Ichki LED yoritgichli premium futlyar — quti ochilganda chiroq avtomatik yonadi va uzuk toshlarining jilvasini ko'rsatadi. Mustahkam plastik korpus, ichi yumshoq baxmal. Nikoh, fotiha, kumush va tilla uzuklar uchun.",
   "imgs": [
    "https://images.uzum.uz/dasfqj6hge73o1976cv0/t_product_540_high.jpg",
-   "https://images.uzum.uz/da2vf2s9g1kicsger210/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u021146phmqjblh0/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u43sv8vsdeu7em6g/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/dasfqnehge73o1976d0g/t_product_540_high.jpg"
+  ],
+  "old": 130000
  },
  {
   "id": 43,
   "uzum": 3026231,
   "cat": "Premium",
   "name": "LED yoritgichli premium uzuk futlyari (pushti)",
-  "price": 67000,
+  "price": 68000,
   "desc": "Ichki LED yoritgichli premium futlyar — quti ochilganda chiroq avtomatik yonadi va uzuk toshlarining jilvasini ko'rsatadi. Mustahkam plastik korpus, ichi yumshoq baxmal. Nikoh, fotiha, kumush va tilla uzuklar uchun.",
   "imgs": [
    "https://images.uzum.uz/dakonmlkiblcbcb71jm0/t_product_540_high.jpg",
-   "https://images.uzum.uz/da2vf2s9g1kicsger210/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u021146phmqjblh0/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u43sv8vsdeu7em6g/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/da2vf449g1kicsger220/t_product_540_high.jpg",
+   "https://images.uzum.uz/d975tgk9g1ku9j5hgvj0/t_product_540_high.jpg",
+   "https://images.uzum.uz/d975tmbsv8vsdeu7elvg/t_product_540_high.jpg"
+  ],
+  "old": 130000
  },
  {
   "id": 44,
@@ -608,10 +613,11 @@ const PRODUCTS = [
   "desc": "Ichki LED yoritgichli premium futlyar — quti ochilganda chiroq avtomatik yonadi va uzuk toshlarining jilvasini ko'rsatadi. Mustahkam plastik korpus, ichi yumshoq baxmal. Nikoh, fotiha, kumush va tilla uzuklar uchun.",
   "imgs": [
    "https://images.uzum.uz/dakonig4u16t4d1rffdg/t_product_540_high.jpg",
-   "https://images.uzum.uz/da2vf2s9g1kicsger210/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u021146phmqjblh0/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u43sv8vsdeu7em6g/t_product_540_high.jpg"
-  ]
+   "https://images.uzum.uz/da2vf1u1464l8lvncjo0/t_product_540_high.jpg",
+   "https://images.uzum.uz/d975tpk9g1ku9j5hgvpg/t_product_540_high.jpg",
+   "https://images.uzum.uz/d975tujsv8vsdeu7em30/t_product_540_high.jpg"
+  ],
+  "old": 130000
  },
  {
   "id": 45,
@@ -625,20 +631,19 @@ const PRODUCTS = [
    "https://images.uzum.uz/da2vf2s9g1kicsger210/t_product_540_high.jpg",
    "https://images.uzum.uz/d975u021146phmqjblh0/t_product_540_high.jpg",
    "https://images.uzum.uz/d975u43sv8vsdeu7em6g/t_product_540_high.jpg"
-  ]
+  ],
+  "old": 130000
  },
  {
   "id": 46,
   "uzum": 3026231,
   "cat": "Premium",
   "name": "LED yoritgichli premium uzuk futlyari (tilla xaki)",
-  "price": 67000,
+  "price": 130000,
   "desc": "Ichki LED yoritgichli premium futlyar — quti ochilganda chiroq avtomatik yonadi va uzuk toshlarining jilvasini ko'rsatadi. Mustahkam plastik korpus, ichi yumshoq baxmal. Nikoh, fotiha, kumush va tilla uzuklar uchun.",
   "imgs": [
    "https://images.uzum.uz/dasfqm6hge73o1976cvg/t_product_540_high.jpg",
-   "https://images.uzum.uz/da2vf2s9g1kicsger210/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u021146phmqjblh0/t_product_540_high.jpg",
-   "https://images.uzum.uz/d975u43sv8vsdeu7em6g/t_product_540_high.jpg"
+   "https://images.uzum.uz/dasfqhehge73o1976cu0/t_product_540_high.jpg"
   ]
  }
 ];
