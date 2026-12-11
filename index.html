@@ -63,9 +63,17 @@
   .profile .big{font-size:18px;font-weight:700}
   .muted{color:var(--hint);font-size:14px}
   .hidden{display:none!important}
+  .img{background:#fff;color:#bbb}
+  .old{color:var(--hint);font-weight:400;font-size:12px}
+  .gal{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;background:#fff}
+  .gal::-webkit-scrollbar{display:none}
+  .gal img{flex:none;width:100%;aspect-ratio:1/1;object-fit:cover;scroll-snap-align:center}
+  .dots{display:flex;justify-content:center;gap:6px;margin:8px 0 10px}
+  .dots i{width:7px;height:7px;border-radius:50%;background:var(--hint);opacity:.35}
+  .dots i.on{opacity:1;background:var(--accent)}
   .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end}
   .sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
-  .sheet .img{border-radius:16px;margin-bottom:12px;font-size:90px}
+  .sheet .img{border-radius:16px;margin-bottom:12px;font-size:90px;width:100%}
   .sheet .name{font-size:18px}
   .sheet p{color:var(--hint);font-size:14px;margin:8px 0 14px;line-height:1.4}
 </style>
@@ -94,23 +102,13 @@
 
 <div class="modal hidden" id="modal"><div class="sheet" id="sheet"></div></div>
 
+<script src="products.js"></script>
 <script>
 /* =========================================================
-   1) MAHSULOTLAR — shu yerni o'zingizga moslab tahrirlang.
-   img: rasm havolasi (masalan GitHub'dagi "img/qizil-lenta.jpg").
-        Bo'sh qoldirsangiz, rangli fon + emoji chiqadi.
-   id:  bot.py dagi PRODUCTS bilan bir xil bo'lishi SHART.
+   1) MAHSULOTLAR products.js faylida (gen_products.py yaratadi).
+   imgs: rasmlar ro'yxati, birinchisi asosiy rasm.
    ========================================================= */
-const PRODUCTS = [
-  {id:1, name:"Qizil uzun lentali karobka",   cat:"Lentali",   price:18000, img:"", emoji:"🎀", color:"#d64545", desc:"Zanjir va bilaguzuk uchun uzun karobka, atlas lenta bilan."},
-  {id:2, name:"Yashil uzun lentali karobka",  cat:"Lentali",   price:18000, img:"", emoji:"🎀", color:"#2f8f5b", desc:"Zanjir va bilaguzuk uchun uzun karobka, atlas lenta bilan."},
-  {id:3, name:"Qizil charm uzuk karobkasi",   cat:"Uzuk uchun", price:15000, img:"", emoji:"💍", color:"#b83232", desc:"Charm qoplamali, ichi baxmal. Uzuk va sirg'a uchun."},
-  {id:4, name:"Yashil charm uzuk karobkasi",  cat:"Uzuk uchun", price:15000, img:"", emoji:"💍", color:"#256f49", desc:"Charm qoplamali, ichi baxmal. Uzuk va sirg'a uchun."},
-  {id:5, name:"Qizil teksturali karobka",     cat:"Komplekt",  price:22000, img:"", emoji:"📦", color:"#a83a3a", desc:"Komplekt (uzuk + sirg'a + zanjir) uchun teksturali karobka."},
-  {id:6, name:"Shaffof oltin ramkali karobka",cat:"Premium",   price:35000, img:"", emoji:"✨", color:"#c9a227", desc:"Shaffof qopqoq, oltin rang ramka. Vitrinada ko'rsatish uchun ideal."},
-  {id:7, name:"Qizil sovg'a paketi",          cat:"Paketlar",  price:7000,  img:"", emoji:"🛍", color:"#cc3b3b", desc:"Karobka uchun kichik sovg'a paketi, ip tutqichli."},
-];
-const SHOP_NAME = "🎁 Karobka Shop";
+const SHOP_NAME = "🎁 Best Wishes · Karobkalar";
 const DELIVERY = [
   {key:"pickup",   label:"Olib ketish", price:0},
   {key:"tashkent", label:"Toshkent bo'yicha", price:25000},
@@ -143,9 +141,23 @@ const byId = id => PRODUCTS.find(p=>p.id===id);
 const save = () => { store.set("cart",cart); store.set("wish",wish); badges(); };
 
 function imgHTML(p, cls="img"){
-  return p.img
-    ? `<img class="${cls}" src="${p.img}" alt="">`
-    : `<div class="${cls}" style="background:linear-gradient(135deg,${p.color},${p.color}99)">${p.emoji}</div>`;
+  const src = (p.imgs||[])[0];
+  return src
+    ? `<img class="${cls}" src="${src}" loading="lazy" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'${cls}',textContent:'🎁'}))">`
+    : `<div class="${cls}">🎁</div>`;
+}
+function priceHTML(p, mult=1){
+  return `<div class="price">${fmt(p.price*mult)}${p.old && mult===1 ? ` <s class="old">${fmt(p.old)}</s>` : ""}</div>`;
+}
+function galleryHTML(p){
+  const im = p.imgs||[];
+  if(im.length<2) return imgHTML(p);
+  return `<div class="gal" onscroll="galDot(this)">${im.map(s=>`<img src="${s}" alt="">`).join("")}</div>
+          <div class="dots">${im.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`;
+}
+function galDot(el){
+  const i = Math.round(el.scrollLeft/el.clientWidth);
+  el.nextElementSibling.querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k===i));
 }
 function stockHTML(p){
   const s = stockOf(p.id);
@@ -162,7 +174,7 @@ function cardHTML(p){
   return `<div class="card" onclick="openProduct(${p.id})">
     ${imgHTML(p)}
     <button class="heart" onclick="event.stopPropagation();toggleWish(${p.id})">${wish.includes(p.id)?"❤️":"🤍"}</button>
-    <div class="body"><div class="name">${p.name}</div><div class="price">${fmt(p.price)}</div>${stockHTML(p)}${actionHTML(p)}</div>
+    <div class="body"><div class="name">${p.name}</div>${priceHTML(p)}${stockHTML(p)}${actionHTML(p)}</div>
   </div>`;
 }
 
@@ -191,7 +203,7 @@ function renderCart(){
   const saved = store.get("customer", {});
   el.innerHTML = items.map(({p,q})=>`
     <div class="row">${imgHTML(p)}
-      <div class="info"><div class="name">${p.name}</div><div class="price">${fmt(p.price*q)}</div>${stockHTML(p)}</div>
+      <div class="info"><div class="name">${p.name}</div>${priceHTML(p,q)}${stockHTML(p)}</div>
       <div class="qty"><button onclick="dec(${p.id})">−</button><span>${q}</span><button onclick="add(${p.id})">+</button></div>
     </div>`).join("") + `
     <div class="form">
@@ -260,8 +272,8 @@ function keepForm(){
 let currentProduct=null;
 function openProduct(id){
   const p = byId(id); currentProduct=id;
-  document.getElementById("sheet").innerHTML = `${imgHTML(p)}
-    <div class="name">${p.name}</div><div class="price" style="margin-top:6px">${fmt(p.price)}</div>${stockHTML(p)}
+  document.getElementById("sheet").innerHTML = `${galleryHTML(p)}
+    <div class="name">${p.name}</div><div style="margin-top:6px">${priceHTML(p)}</div>${stockHTML(p)}
     <p>${p.desc||""}</p>
     <div style="display:flex;gap:10px"><div style="flex:1">${actionHTML(p)}</div>
     <button class="btn" style="width:56px;background:var(--bg2);font-size:20px" onclick="toggleWish(${p.id})">${wish.includes(p.id)?"❤️":"🤍"}</button></div>`;
