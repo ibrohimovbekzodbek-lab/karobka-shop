@@ -64,6 +64,7 @@
   .muted{color:var(--hint);font-size:14px}
   .hidden{display:none!important}
   .img{background:#fff;color:#bbb}
+  img.fill{object-fit:cover}
   .old{color:var(--hint);font-weight:400;font-size:12px}
   .gal{max-height:62vh;display:flex;overflow-x:auto;scroll-snap-type:x mandatory;border-radius:16px;scrollbar-width:none;background:#fff}
   .gal::-webkit-scrollbar{display:none}
@@ -143,7 +144,7 @@ const save = () => { store.set("cart",cart); store.set("wish",wish); badges(); }
 function imgHTML(p, cls="img"){
   const src = (p.imgs||[])[0];
   return src
-    ? `<img class="${cls}" src="${src}" loading="lazy" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'${cls}',textContent:'🎁'}))">`
+    ? `<img class="${cls}${src.startsWith("img/")?" fill":""}" src="${src}" loading="lazy" alt="" onerror="this.replaceWith(Object.assign(document.createElement('div'),{className:'${cls}',textContent:'🎁'}))">`
     : `<div class="${cls}">🎁</div>`;
 }
 function priceHTML(p, mult=1){
@@ -152,7 +153,7 @@ function priceHTML(p, mult=1){
 function galleryHTML(p){
   const im = p.imgs||[];
   if(im.length<2) return imgHTML(p);
-  return `<div class="gal" onscroll="galDot(this)">${im.map(s=>`<img src="${s}" alt="">`).join("")}</div>
+  return `<div class="gal" onscroll="galDot(this)">${im.map(s=>`<img class="${s.startsWith("img/")?"fill":""}" src="${s}" alt="">`).join("")}</div>
           <div class="dots">${im.map((_,i)=>`<i class="${i?"":"on"}"></i>`).join("")}</div>`;
 }
 function galDot(el){

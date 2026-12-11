@@ -645,5 +645,122 @@ const PRODUCTS = [
    "https://images.uzum.uz/dasfqm6hge73o1976cvg/t_product_540_high.jpg",
    "https://images.uzum.uz/dasfqhehge73o1976cu0/t_product_540_high.jpg"
   ]
+ },
+ {
+  "id": 47,
+  "cat": "Kamonli qutilar",
+  "name": "Kamonli uzuk qutisi 5×5 sm (qizil)",
+  "price": 15000,
+  "desc": "Atlas kamonli uzuk qutisi, \"Wishing you a very happy life\" yozuvli lenta va kumush rang ramka bilan. Teksturali karton, ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6553.jpg",
+   "img/img_6555.jpg",
+   "img/img_6556.jpg",
+   "img/img_6557.jpg"
+  ]
+ },
+ {
+  "id": 48,
+  "cat": "Kamonli qutilar",
+  "name": "Kamonli uzuk qutisi 5×5 sm (krem)",
+  "price": 15000,
+  "desc": "Atlas kamonli uzuk qutisi, \"Wishing you a very happy life\" yozuvli lenta va kumush rang ramka bilan. Teksturali karton, ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6558.jpg",
+   "img/img_6559.jpg",
+   "img/img_6560.jpg",
+   "img/img_6561.jpg"
+  ]
+ },
+ {
+  "id": 49,
+  "cat": "Kamonli qutilar",
+  "name": "Kamonli uzuk qutisi 5×5 sm (qora)",
+  "price": 15000,
+  "desc": "Atlas kamonli uzuk qutisi, \"Wishing you a very happy life\" yozuvli lenta va kumush rang ramka bilan. Teksturali karton, ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6581.jpg",
+   "img/img_6578.jpg",
+   "img/img_6579.jpg",
+   "img/img_6580.jpg"
+  ]
+ },
+ {
+  "id": 50,
+  "cat": "Kamonli qutilar",
+  "name": "Kamonli uzuk qutisi 5×5 sm (kulrang)",
+  "price": 15000,
+  "desc": "Atlas kamonli uzuk qutisi, \"Wishing you a very happy life\" yozuvli lenta va kumush rang ramka bilan. Teksturali karton, ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6592.jpg",
+   "img/img_6593.jpg",
+   "img/img_6594.jpg",
+   "img/img_6595.jpg"
+  ]
+ },
+ {
+  "id": 51,
+  "cat": "Kamonli qutilar",
+  "name": "Kamonli uzuk qutisi 5×5 sm (pushti)",
+  "price": 15000,
+  "desc": "Atlas kamonli uzuk qutisi, \"Wishing you a very happy life\" yozuvli lenta va kumush rang ramka bilan. Teksturali karton, ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6620.jpg",
+   "img/img_6618.jpg",
+   "img/img_6619.jpg",
+   "img/img_6622.jpg"
+  ]
+ },
+ {
+  "id": 52,
+  "cat": "Kamonli qutilar",
+  "name": "Kamonli uzuk qutisi 5×5 sm (yashil)",
+  "price": 15000,
+  "desc": "Atlas kamonli uzuk qutisi, \"Wishing you a very happy life\" yozuvli lenta va kumush rang ramka bilan. Teksturali karton, ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6624.jpg",
+   "img/img_6623.jpg",
+   "img/img_6625.jpg",
+   "img/img_6626.jpg"
+  ]
+ },
+ {
+  "id": 53,
+  "cat": "Just For You",
+  "name": "\"Just For You\" ikki rangli quti (qizil-oq)",
+  "price": 15000,
+  "desc": "Ikki rangli \"Happiness · Just For You\" sovg'a qutisi: oq asos va rangli teksturali qopqoq, tilla rang naqsh. Ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6701.jpg",
+   "img/img_6698.jpg",
+   "img/img_6699.jpg",
+   "img/img_6700.jpg"
+  ]
+ },
+ {
+  "id": 54,
+  "cat": "Just For You",
+  "name": "\"Just For You\" ikki rangli quti (feruza-oq)",
+  "price": 15000,
+  "desc": "Ikki rangli \"Happiness · Just For You\" sovg'a qutisi: oq asos va rangli teksturali qopqoq, tilla rang naqsh. Ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6702.jpg",
+   "img/img_6706.jpg",
+   "img/img_6704.jpg",
+   "img/img_6705.jpg"
+  ]
+ },
+ {
+  "id": 55,
+  "cat": "Just For You",
+  "name": "\"Just For You\" ikki rangli quti (kulrang-oq)",
+  "price": 15000,
+  "desc": "Ikki rangli \"Happiness · Just For You\" sovg'a qutisi: oq asos va rangli teksturali qopqoq, tilla rang naqsh. Ichi qora baxmal yostiqcha — uzuk va sirg'a uchun. Taxminan 5×5 sm.",
+  "imgs": [
+   "img/img_6710.jpg",
+   "img/img_6711.jpg",
+   "img/img_6709.jpg",
+   "img/img_6712.jpg"
+  ]
  }
 ];
