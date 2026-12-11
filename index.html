@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+<html lang="uz">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>Karobka Shop</title>
+<script src="https://telegram.org/js/telegram-web-app.js"></script>
+<style>
+  :root{
+    --bg: var(--tg-theme-bg-color, #ffffff);
+    --bg2: var(--tg-theme-secondary-bg-color, #f3f4f6);
+    --text: var(--tg-theme-text-color, #111111);
+    --hint: var(--tg-theme-hint-color, #8a8f98);
+    --accent: var(--tg-theme-button-color, #c9a227);
+    --accent-text: var(--tg-theme-button-text-color, #ffffff);
+    --card: var(--tg-theme-section-bg-color, var(--bg));
+    --danger: #e5484d;
+    --radius: 18px;
+  }
+  *{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+  body{font-family:-apple-system,BlinkMacSystemFont,"Segoe UI",Roboto,sans-serif;background:var(--bg2);color:var(--text);padding-bottom:80px;min-height:100vh}
+  header{position:sticky;top:0;z-index:10;background:var(--bg2);padding:12px 14px 8px}
+  .title{font-size:20px;font-weight:700;margin-bottom:10px}
+  .search{width:100%;padding:11px 14px;border:none;border-radius:14px;background:var(--card);color:var(--text);font-size:15px;outline:none}
+  .cats{display:flex;gap:8px;overflow-x:auto;padding:10px 0 2px;scrollbar-width:none}
+  .cats::-webkit-scrollbar{display:none}
+  .chip{flex:none;padding:8px 14px;border-radius:999px;background:var(--card);color:var(--text);font-size:14px;border:none}
+  .chip.active{background:var(--accent);color:var(--accent-text)}
+  main{padding:6px 14px}
+  .grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .card{background:var(--card);border-radius:var(--radius);overflow:hidden;position:relative;display:flex;flex-direction:column}
+  .img{aspect-ratio:1/1;width:100%;object-fit:cover;display:flex;align-items:center;justify-content:center;font-size:52px}
+  .card .body{padding:10px;display:flex;flex-direction:column;gap:4px;flex:1}
+  .name{font-size:14px;font-weight:600;line-height:1.25}
+  .price{font-size:15px;font-weight:700;color:var(--accent)}
+  .stock{font-size:12px;color:var(--hint)}
+  .stock.low{color:var(--danger)}
+  .heart{position:absolute;top:8px;right:8px;width:34px;height:34px;border-radius:50%;border:none;background:rgba(255,255,255,.85);font-size:17px}
+  .btn{border:none;border-radius:12px;padding:10px;font-size:14px;font-weight:600;background:var(--accent);color:var(--accent-text);width:100%;margin-top:auto}
+  .btn:disabled{opacity:.45}
+  .qty{display:flex;align-items:center;justify-content:space-between;background:var(--bg2);border-radius:12px;margin-top:auto}
+  .qty button{border:none;background:none;font-size:20px;width:40px;height:38px;color:var(--accent);font-weight:700}
+  .qty span{font-weight:700}
+  .empty{text-align:center;color:var(--hint);padding:60px 20px;font-size:15px}
+  .row{display:flex;gap:12px;background:var(--card);border-radius:var(--radius);padding:10px;margin-bottom:10px;align-items:center}
+  .row .img{width:72px;height:72px;border-radius:14px;font-size:32px;flex:none}
+  .row .info{flex:1;display:flex;flex-direction:column;gap:4px}
+  .row .qty{width:120px;margin:0}
+  .total{background:var(--card);border-radius:var(--radius);padding:14px;margin:6px 0 12px;display:flex;justify-content:space-between;font-weight:700;font-size:16px}
+  .form{background:var(--card);border-radius:var(--radius);padding:14px;display:flex;flex-direction:column;gap:10px}
+  .form label{font-size:13px;color:var(--hint)}
+  .form input,.form textarea,.form select{width:100%;padding:11px 12px;border-radius:12px;border:none;background:var(--bg2);color:var(--text);font-size:15px;outline:none;font-family:inherit}
+  .seg{display:flex;gap:8px}
+  .seg button{flex:1;padding:10px;border-radius:12px;border:none;background:var(--bg2);color:var(--text);font-size:14px}
+  .seg button.active{background:var(--accent);color:var(--accent-text)}
+  .err{color:var(--danger);font-size:13px;min-height:16px}
+  nav{position:fixed;bottom:0;left:0;right:0;background:var(--card);display:flex;border-top:1px solid rgba(128,128,128,.15);padding:6px 0 calc(6px + env(safe-area-inset-bottom));z-index:20}
+  nav button{flex:1;border:none;background:none;color:var(--hint);font-size:11px;display:flex;flex-direction:column;align-items:center;gap:2px;position:relative}
+  nav button .ic{font-size:21px}
+  nav button.active{color:var(--accent)}
+  .badge{position:absolute;top:-2px;left:52%;background:var(--danger);color:#fff;border-radius:999px;font-size:10px;padding:1px 6px;font-weight:700}
+  .profile{background:var(--card);border-radius:var(--radius);padding:16px;display:flex;flex-direction:column;gap:8px}
+  .profile .big{font-size:18px;font-weight:700}
+  .muted{color:var(--hint);font-size:14px}
+  .hidden{display:none!important}
+  .modal{position:fixed;inset:0;background:rgba(0,0,0,.45);z-index:30;display:flex;align-items:flex-end}
+  .sheet{background:var(--card);width:100%;border-radius:22px 22px 0 0;padding:16px 16px calc(20px + env(safe-area-inset-bottom));max-height:88vh;overflow:auto}
+  .sheet .img{border-radius:16px;margin-bottom:12px;font-size:90px}
+  .sheet .name{font-size:18px}
+  .sheet p{color:var(--hint);font-size:14px;margin:8px 0 14px;line-height:1.4}
+</style>
+</head>
+<body>
+
+<header id="hdr">
+  <div class="title" id="pageTitle">🎁 Karobka Shop</div>
+  <input class="search" id="search" placeholder="Qidirish: uzuk, lenta, sovg'a...">
+  <div class="cats" id="cats"></div>
+</header>
+
+<main>
+  <section id="page-home"><div class="grid" id="grid"></div></section>
+  <section id="page-wish" class="hidden"><div class="grid" id="wishGrid"></div></section>
+  <section id="page-cart" class="hidden"></section>
+  <section id="page-profile" class="hidden"></section>
+</main>
+
+<nav>
+  <button data-page="home" class="active"><span class="ic">🏠</span>Bosh sahifa</button>
+  <button data-page="wish"><span class="ic">🤍</span>Istaklar<span class="badge hidden" id="wishBadge"></span></button>
+  <button data-page="cart"><span class="ic">🛒</span>Savatcha<span class="badge hidden" id="cartBadge"></span></button>
+  <button data-page="profile"><span class="ic">👤</span>Profil</button>
+</nav>
+
+<div class="modal hidden" id="modal"><div class="sheet" id="sheet"></div></div>
+
+<script>
+/* =========================================================
+   1) MAHSULOTLAR — shu yerni o'zingizga moslab tahrirlang.
+   img: rasm havolasi (masalan GitHub'dagi "img/qizil-lenta.jpg").
+        Bo'sh qoldirsangiz, rangli fon + emoji chiqadi.
+   id:  bot.py dagi PRODUCTS bilan bir xil bo'lishi SHART.
+   ========================================================= */
+const PRODUCTS = [
+  {id:1, name:"Qizil uzun lentali karobka",   cat:"Lentali",   price:18000, img:"", emoji:"🎀", color:"#d64545", desc:"Zanjir va bilaguzuk uchun uzun karobka, atlas lenta bilan."},
+  {id:2, name:"Yashil uzun lentali karobka",  cat:"Lentali",   price:18000, img:"", emoji:"🎀", color:"#2f8f5b", desc:"Zanjir va bilaguzuk uchun uzun karobka, atlas lenta bilan."},
+  {id:3, name:"Qizil charm uzuk karobkasi",   cat:"Uzuk uchun", price:15000, img:"", emoji:"💍", color:"#b83232", desc:"Charm qoplamali, ichi baxmal. Uzuk va sirg'a uchun."},
+  {id:4, name:"Yashil charm uzuk karobkasi",  cat:"Uzuk uchun", price:15000, img:"", emoji:"💍", color:"#256f49", desc:"Charm qoplamali, ichi baxmal. Uzuk va sirg'a uchun."},
+  {id:5, name:"Qizil teksturali karobka",     cat:"Komplekt",  price:22000, img:"", emoji:"📦", color:"#a83a3a", desc:"Komplekt (uzuk + sirg'a + zanjir) uchun teksturali karobka."},
+  {id:6, name:"Shaffof oltin ramkali karobka",cat:"Premium",   price:35000, img:"", emoji:"✨", color:"#c9a227", desc:"Shaffof qopqoq, oltin rang ramka. Vitrinada ko'rsatish uchun ideal."},
+  {id:7, name:"Qizil sovg'a paketi",          cat:"Paketlar",  price:7000,  img:"", emoji:"🛍", color:"#cc3b3b", desc:"Karobka uchun kichik sovg'a paketi, ip tutqichli."},
+];
+const SHOP_NAME = "🎁 Karobka Shop";
+const DELIVERY = [
+  {key:"pickup",   label:"Olib ketish", price:0},
+  {key:"tashkent", label:"Toshkent bo'yicha", price:25000},
+  {key:"region",   label:"Viloyatlarga", price:35000},
+];
+const LOW_STOCK = 10;
+
+/* ========================================================= */
+const tg = window.Telegram?.WebApp;
+tg?.ready(); tg?.expand();
+const haptic = t => { try{ tg?.HapticFeedback?.impactOccurred(t||"light"); }catch(e){} };
+
+// Qoldiqni bot URL orqali yuboradi: ?s=1-100.2-95.3-0
+const STOCK = {};
+new URLSearchParams(location.search).get("s")?.split(".").forEach(p=>{
+  const [id,q] = p.split("-").map(Number); if(!isNaN(id)) STOCK[id]=q;
+});
+const stockOf = id => (id in STOCK) ? STOCK[id] : 100;
+
+// localStorage xavfsiz o'rami
+const store = {
+  get(k,d){ try{ return JSON.parse(localStorage.getItem(k)) ?? d; }catch(e){ return d; } },
+  set(k,v){ try{ localStorage.setItem(k, JSON.stringify(v)); }catch(e){} }
+};
+let cart = store.get("cart", {});        // {id: qty}
+let wish = store.get("wish", []);        // [id]
+let cat = "Hammasi", query = "", page = "home", delivery = "pickup";
+const fmt = n => n.toLocaleString("ru-RU").replace(/,/g," ") + " so'm";
+const byId = id => PRODUCTS.find(p=>p.id===id);
+const save = () => { store.set("cart",cart); store.set("wish",wish); badges(); };
+
+function imgHTML(p, cls="img"){
+  return p.img
+    ? `<img class="${cls}" src="${p.img}" alt="">`
+    : `<div class="${cls}" style="background:linear-gradient(135deg,${p.color},${p.color}99)">${p.emoji}</div>`;
+}
+function stockHTML(p){
+  const s = stockOf(p.id);
+  if(s<=0) return `<div class="stock low">Tugagan</div>`;
+  return `<div class="stock ${s<=LOW_STOCK?"low":""}">Omborda: ${s} dona</div>`;
+}
+function actionHTML(p){
+  const s = stockOf(p.id), q = cart[p.id]||0;
+  if(s<=0) return `<button class="btn" disabled>Tugagan</button>`;
+  if(!q) return `<button class="btn" onclick="event.stopPropagation();add(${p.id})">Savatchaga</button>`;
+  return `<div class="qty" onclick="event.stopPropagation()"><button onclick="dec(${p.id})">−</button><span>${q}</span><button onclick="add(${p.id})">+</button></div>`;
+}
+function cardHTML(p){
+  return `<div class="card" onclick="openProduct(${p.id})">
+    ${imgHTML(p)}
+    <button class="heart" onclick="event.stopPropagation();toggleWish(${p.id})">${wish.includes(p.id)?"❤️":"🤍"}</button>
+    <div class="body"><div class="name">${p.name}</div><div class="price">${fmt(p.price)}</div>${stockHTML(p)}${actionHTML(p)}</div>
+  </div>`;
+}
+
+function renderCats(){
+  const cats = ["Hammasi", ...new Set(PRODUCTS.map(p=>p.cat))];
+  document.getElementById("cats").innerHTML = cats.map(c=>`<button class="chip ${c===cat?"active":""}" onclick="setCat('${c}')">${c}</button>`).join("");
+}
+function renderHome(){
+  const q = query.toLowerCase();
+  const list = PRODUCTS.filter(p=>(cat==="Hammasi"||p.cat===cat) && (p.name+" "+p.cat).toLowerCase().includes(q));
+  document.getElementById("grid").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty" style="grid-column:1/-1">Hech narsa topilmadi 🤷‍♂️</div>`;
+}
+function renderWish(){
+  const list = wish.map(byId).filter(Boolean);
+  document.getElementById("wishGrid").innerHTML = list.length ? list.map(cardHTML).join("") : `<div class="empty" style="grid-column:1/-1">Istaklar ro'yxati bo'sh.<br>Yoqqan karobkani 🤍 bilan belgilang.</div>`;
+}
+function cartItems(){ return Object.entries(cart).map(([id,q])=>({p:byId(+id),q})).filter(x=>x.p&&x.q>0); }
+function subtotal(){ return cartItems().reduce((s,x)=>s+x.p.price*x.q,0); }
+function deliveryPrice(){ return DELIVERY.find(d=>d.key===delivery).price; }
+
+function renderCart(){
+  const el = document.getElementById("page-cart");
+  const items = cartItems();
+  if(!items.length){ el.innerHTML = `<div class="empty">Savatcha bo'sh 🛒<br><br><button class="btn" style="width:auto;padding:10px 20px" onclick="go('home')">Katalogga o'tish</button></div>`; return; }
+  const u = tg?.initDataUnsafe?.user;
+  const saved = store.get("customer", {});
+  el.innerHTML = items.map(({p,q})=>`
+    <div class="row">${imgHTML(p)}
+      <div class="info"><div class="name">${p.name}</div><div class="price">${fmt(p.price*q)}</div>${stockHTML(p)}</div>
+      <div class="qty"><button onclick="dec(${p.id})">−</button><span>${q}</span><button onclick="add(${p.id})">+</button></div>
+    </div>`).join("") + `
+    <div class="form">
+      <label>Ism</label><input id="fName" value="${saved.name || [u?.first_name,u?.last_name].filter(Boolean).join(" ")}">
+      <label>Telefon</label><input id="fPhone" type="tel" placeholder="+998 90 123 45 67" value="${saved.phone||""}">
+      <label>Yetkazib berish</label>
+      <div class="seg">${DELIVERY.map(d=>`<button class="${d.key===delivery?"active":""}" onclick="setDelivery('${d.key}')">${d.label}</button>`).join("")}</div>
+      <div id="addrWrap" class="${delivery==="pickup"?"hidden":""}"><label>Manzil</label><textarea id="fAddr" rows="2" placeholder="Shahar, ko'cha, uy">${saved.addr||""}</textarea></div>
+      <label>Izoh (ixtiyoriy)</label><input id="fNote" placeholder="Masalan: rangini aralash qiling">
+      <div class="err" id="fErr"></div>
+    </div>
+    <div class="total"><span>Jami${deliveryPrice()?` (yetkazish ${fmt(deliveryPrice())})`:""}</span><span>${fmt(subtotal()+deliveryPrice())}</span></div>` +
+    (tg?.initData ? "" : `<button class="btn" onclick="checkout()">Buyurtma berish (brauzer test)</button>`);
+}
+function renderProfile(){
+  const u = tg?.initDataUnsafe?.user;
+  const history = store.get("orders", []);
+  document.getElementById("page-profile").innerHTML = `
+    <div class="profile">
+      <div class="big">${u ? (u.first_name + (u.last_name?" "+u.last_name:"")) : "Mehmon"}</div>
+      ${u?.username?`<div class="muted">@${u.username}</div>`:""}
+    </div>
+    <div class="title" style="margin:16px 0 10px;font-size:16px">Buyurtmalarim</div>
+    ${history.length ? history.slice().reverse().map(o=>`
+      <div class="row"><div class="info">
+        <div class="name">#${o.id} · ${o.date}</div>
+        <div class="muted">${o.items.map(i=>`${i.name} × ${i.qty}`).join(", ")}</div>
+        <div class="price">${fmt(o.total)}</div></div></div>`).join("")
+      : `<div class="empty" style="padding:30px">Hali buyurtma yo'q</div>`}`;
+}
+
+function render(){
+  document.getElementById("hdr").classList.toggle("hidden", page!=="home");
+  ["home","wish","cart","profile"].forEach(k=>document.getElementById("page-"+k).classList.toggle("hidden", k!==page));
+  document.querySelectorAll("nav button").forEach(b=>b.classList.toggle("active", b.dataset.page===page));
+  if(page==="home"){ renderCats(); renderHome(); }
+  if(page==="wish") renderWish();
+  if(page==="cart") renderCart();
+  if(page==="profile") renderProfile();
+  updateMainButton(); badges();
+}
+function badges(){
+  const n = Object.values(cart).reduce((a,b)=>a+b,0);
+  const cb = document.getElementById("cartBadge"), wb = document.getElementById("wishBadge");
+  cb.textContent=n; cb.classList.toggle("hidden",!n);
+  wb.textContent=wish.length; wb.classList.toggle("hidden",!wish.length);
+}
+
+/* ---- amallar ---- */
+function go(p){ page=p; window.scrollTo(0,0); render(); }
+function setCat(c){ cat=c; haptic(); render(); }
+function setDelivery(k){ keepForm(); delivery=k; haptic(); renderCart(); updateMainButton(); }
+function add(id){
+  const q = cart[id]||0;
+  if(q >= stockOf(id)){ tg?.showAlert?.("Omborda shuncha qoldi: "+stockOf(id)+" dona") ?? alert("Omborda yetarli emas"); return; }
+  keepForm(); cart[id]=q+1; haptic(); save(); refresh();
+}
+function dec(id){ keepForm(); cart[id]=(cart[id]||0)-1; if(cart[id]<=0) delete cart[id]; haptic(); save(); refresh(); }
+function toggleWish(id){ wish = wish.includes(id) ? wish.filter(x=>x!==id) : [...wish,id]; haptic("medium"); save(); refresh(); }
+function refresh(){ if(!document.getElementById("modal").classList.contains("hidden")) openProduct(currentProduct); render(); }
+function keepForm(){
+  const v = id => document.getElementById(id)?.value;
+  if(document.getElementById("fName")) store.set("customer",{name:v("fName"),phone:v("fPhone"),addr:v("fAddr")||""});
+}
+
+let currentProduct=null;
+function openProduct(id){
+  const p = byId(id); currentProduct=id;
+  document.getElementById("sheet").innerHTML = `${imgHTML(p)}
+    <div class="name">${p.name}</div><div class="price" style="margin-top:6px">${fmt(p.price)}</div>${stockHTML(p)}
+    <p>${p.desc||""}</p>
+    <div style="display:flex;gap:10px"><div style="flex:1">${actionHTML(p)}</div>
+    <button class="btn" style="width:56px;background:var(--bg2);font-size:20px" onclick="toggleWish(${p.id})">${wish.includes(p.id)?"❤️":"🤍"}</button></div>`;
+  document.getElementById("modal").classList.remove("hidden");
+}
+document.getElementById("modal").addEventListener("click", e=>{ if(e.target.id==="modal") e.currentTarget.classList.add("hidden"); });
+document.getElementById("search").addEventListener("input", e=>{ query=e.target.value; renderHome(); });
+document.querySelectorAll("nav button").forEach(b=>b.addEventListener("click",()=>{ haptic(); go(b.dataset.page); }));
+
+/* ---- Telegram MainButton ---- */
+function updateMainButton(){
+  if(!tg?.MainButton) return;
+  const n = cartItems().length;
+  if(!n){ tg.MainButton.hide(); return; }
+  if(page==="cart") tg.MainButton.setText(`Buyurtma berish · ${fmt(subtotal()+deliveryPrice())}`);
+  else tg.MainButton.setText(`Savatcha · ${fmt(subtotal())}`);
+  tg.MainButton.show();
+}
+tg?.MainButton?.onClick(()=>{ page==="cart" ? checkout() : go("cart"); });
+tg?.BackButton?.onClick(()=>go("home"));
+const _go = go; go = p => { _go(p); p==="home" ? tg?.BackButton?.hide() : tg?.BackButton?.show(); };
+
+function checkout(){
+  const name = document.getElementById("fName").value.trim();
+  const phone = document.getElementById("fPhone").value.replace(/[^\d+]/g,"");
+  const addr = (document.getElementById("fAddr")?.value||"").trim();
+  const note = document.getElementById("fNote").value.trim();
+  const err = document.getElementById("fErr");
+  if(name.length<2){ err.textContent="Ismingizni kiriting"; return; }
+  if(!/^\+?\d{9,13}$/.test(phone)){ err.textContent="Telefon raqamni to'g'ri kiriting"; return; }
+  if(delivery!=="pickup" && addr.length<5){ err.textContent="Manzilni kiriting"; return; }
+  keepForm();
+  const items = cartItems().map(({p,q})=>({id:p.id, qty:q}));   // narxni bot o'zi hisoblaydi
+  const order = {items, name, phone, delivery, addr, note};
+
+  // tarixga yozib qo'yamiz (Profil sahifasi uchun)
+  const hist = store.get("orders", []);
+  hist.push({id: Date.now().toString().slice(-6), date: new Date().toLocaleDateString("ru-RU"),
+             items: cartItems().map(({p,q})=>({name:p.name, qty:q})), total: subtotal()+deliveryPrice()});
+  store.set("orders", hist.slice(-20));
+  cart = {}; save();
+
+  if(tg?.sendData){ tg.sendData(JSON.stringify(order)); }   // ilova yopiladi, bot buyurtmani oladi
+  else { alert("Test rejim (Telegram tashqarisida):\n"+JSON.stringify(order,null,2)); render(); }
+}
+
+document.getElementById("pageTitle").textContent = SHOP_NAME;
+render();
+</script>
+</body>
+</html>
